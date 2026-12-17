@@ -23,7 +23,7 @@ Rules: never commit credentials; tests must run offline with fake models (no AWS
 - [x] **M1: Skeleton.** README outline, PLAN.md, pyproject, licence, gitignore.
 - [x] **M2: Core.** Settings from environment, Bedrock chat and embedding factories, a usage tracker callback (tokens, model calls, latency), markdown loading and chunking into LangChain documents, BM25, FAISS and hybrid (reciprocal rank fusion) retrievers. Fake models for tests. Unit tests.
 - [x] **M3: Dataset.** A fictional corpus (so models cannot answer from pre-training) of interlinked documents, plus a golden set of single-hop, multi-hop and aggregation questions with answers, aliases and supporting documents. A test checks every supporting document exists and every answer is stated in its supporting documents.
-- [ ] **M4: Simple RAG.** LCEL chain: hybrid retrieval, prompt, Bedrock model, answer with cited sources. Tests with fakes.
+- [x] **M4: Simple RAG.** LCEL chain: hybrid retrieval, prompt, Bedrock model, answer with cited sources. Tests with fakes.
 - [ ] **M5: GraphRAG.** LLM triple extraction into a networkx entity graph with chunk provenance, saved as JSON; question entity linking, k-hop neighbourhood retrieval, answer from triples plus source chunks. Tests with fakes.
 - [ ] **M6: Agentic RAG.** LangGraph agent with tools to search chunks and explore graph neighbours, a step limit and a recorded trace of tool calls and sources. Tests with fakes.
 - [ ] **M7: Eval harness.** Run any pattern over the golden set; score answer correctness (normalised match against answer and aliases), retrieval recall against supporting documents, tokens, cost (prices passed in) and latency; write JSON; `report.py` renders a comparison table into the README by pattern and question type. Tests.
@@ -39,3 +39,4 @@ Rules: never commit credentials; tests must run offline with fake models (no AWS
 - 2026-12-17 Re-planned for AWS (Bedrock, S3 artefacts, Lambda + API Gateway, Terraform) with LangChain and LangGraph.
 - 2026-12-17 M2: LangChain core (settings, Bedrock factories, usage tracker, splitting, BM25/FAISS/hybrid). FAISS index is rebuilt from JSON vectors, never unpickled from S3. Follow-up: move FAISS off the sunset langchain-community package to a standalone integration once approved.
 - 2026-12-17 M3: Kestrel Freight corpus (11 docs) and 24 golden questions (8 single-hop, 10 multi-hop, 6 aggregation); tests check every answer is stated in its supporting docs.
+- 2026-12-17 M4: simple RAG as an LCEL chain that keeps retrieved docs for scoring.
