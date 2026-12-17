@@ -82,7 +82,7 @@ flowchart TB
 The two-hop walk is what joins documents. For "when does the map vendor used by Heron renew?", one hop from `Project Heron` reaches `Cartolabs`, and the second reaches `30 June 2025`:
 
 ```mermaid
-flowchart LR
+flowchart TB
     H["Project Heron"] -- "uses vendor" --> C["Cartolabs"]
     C -- "contract renewal" --> D["30 June 2025"]
     C -- "based in" --> L["Lyon"]
