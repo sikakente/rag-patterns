@@ -30,7 +30,7 @@ Rules: never commit credentials; tests must run offline with fake models (no AWS
 - [x] **M8: Index build and API.** CLI that builds artefacts (chunks, FAISS, graph) and uploads them to S3; FastAPI app with `POST /ask` and `GET /health`, loading artefacts from S3 at cold start; Mangum Lambda handler; Dockerfile on the AWS Lambda Python base image. API tests with fakes.
 - [x] **M9: Infrastructure.** Terraform: S3 artefact bucket, ECR repository, Lambda from a container image, least-privilege IAM (Bedrock invoke on the configured models, read on the artefact bucket), API Gateway HTTP API, CloudWatch log retention. Makefile for build, push, deploy.
 - [x] **M10: CI and docs.** GitHub Actions (ruff, pytest, terraform fmt and validate, docker build), README with illustrative diagrams of each pattern, the evaluation pipeline and the AWS architecture, plus a quickstart.
-- [ ] **M11: Fix CI.** First CI run on GitHub: fix whatever fails (Terraform and the Docker build could not run in the build environment). Done when the workflow is green.
+- [x] **M11: Fix CI.** First CI run on GitHub: fix whatever fails (Terraform and the Docker build could not run in the build environment). Done when the workflow is green.
 - [ ] **M12: First real run (needs Kenneth).** Enable Bedrock model access, deploy, build the index, run all three patterns over the golden set, commit `results/` and the generated README table. Automated sessions must stop here and leave a note, because this needs AWS credentials and spends money.
 
 ## Log
@@ -46,3 +46,4 @@ Rules: never commit credentials; tests must run offline with fake models (no AWS
 - 2026-12-17 M8: build-index CLI with S3 upload, FastAPI /ask and /health, Mangum Lambda handler (tested with an HTTP API v2 event), Dockerfile on the Lambda Python base image. Docker build not run locally; CI covers it.
 - 2026-12-17 M9: Terraform (S3 with SSE, versioning and public access block; ECR with scanning and lifecycle; Lambda image; least-privilege IAM; HTTP API with throttling; log retention) and Makefile. terraform validate not run locally; CI covers it.
 - 2026-12-17 M10: CI (python, terraform, docker build + handler import) and full README with diagrams (test set, each pattern, graph walk, LangGraph loop, eval pipeline, AWS architecture).
+- 2026-12-17 M11: first CI run green (ruff, 40 tests, terraform validate, docker build with handler import).
