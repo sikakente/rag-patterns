@@ -25,7 +25,7 @@ Rules: never commit credentials; tests must run offline with fake models (no AWS
 - [x] **M3: Dataset.** A fictional corpus (so models cannot answer from pre-training) of interlinked documents, plus a golden set of single-hop, multi-hop and aggregation questions with answers, aliases and supporting documents. A test checks every supporting document exists and every answer is stated in its supporting documents.
 - [x] **M4: Simple RAG.** LCEL chain: hybrid retrieval, prompt, Bedrock model, answer with cited sources. Tests with fakes.
 - [x] **M5: GraphRAG.** LLM triple extraction into a networkx entity graph with chunk provenance, saved as JSON; question entity linking, k-hop neighbourhood retrieval, answer from triples plus source chunks. Tests with fakes.
-- [ ] **M6: Agentic RAG.** LangGraph agent with tools to search chunks and explore graph neighbours, a step limit and a recorded trace of tool calls and sources. Tests with fakes.
+- [x] **M6: Agentic RAG.** LangGraph agent with tools to search chunks and explore graph neighbours, a step limit and a recorded trace of tool calls and sources. Tests with fakes.
 - [ ] **M7: Eval harness.** Run any pattern over the golden set; score answer correctness (normalised match against answer and aliases), retrieval recall against supporting documents, tokens, cost (prices passed in) and latency; write JSON; `report.py` renders a comparison table into the README by pattern and question type. Tests.
 - [ ] **M8: Index build and API.** CLI that builds artefacts (chunks, FAISS, graph) and uploads them to S3; FastAPI app with `POST /ask` and `GET /health`, loading artefacts from S3 at cold start; Mangum Lambda handler; Dockerfile on the AWS Lambda Python base image. API tests with fakes.
 - [ ] **M9: Infrastructure.** Terraform: S3 artefact bucket, ECR repository, Lambda from a container image, least-privilege IAM (Bedrock invoke on the configured models, read on the artefact bucket), API Gateway HTTP API, CloudWatch log retention. Makefile for build, push, deploy.
@@ -41,3 +41,4 @@ Rules: never commit credentials; tests must run offline with fake models (no AWS
 - 2026-12-17 M3: Kestrel Freight corpus (11 docs) and 24 golden questions (8 single-hop, 10 multi-hop, 6 aggregation); tests check every answer is stated in its supporting docs.
 - 2026-12-17 M4: simple RAG as an LCEL chain that keeps retrieved docs for scoring.
 - 2026-12-17 M5: GraphRAG with triple extraction, entity linking and k-hop expansion; graph saved as node-link JSON. Tests show 2 hops reach a fact 1 hop cannot.
+- 2026-12-17 M6: LangGraph agent (search + graph tools, content_and_artifact for source tracking, hard step limit that forces a final answer).
