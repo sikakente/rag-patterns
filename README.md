@@ -8,6 +8,8 @@ Three ways to answer questions over your own documents, built side by side and s
 
 Each pattern runs on the same fictional corpus and the same golden questions, so the comparison shows where each one wins and what it costs.
 
+Built with LangChain and LangGraph on AWS: Amazon Bedrock for the models, artefacts in S3, and a FastAPI service on Lambda behind API Gateway, provisioned with Terraform.
+
 > **Status:** work in progress. See [PLAN.md](PLAN.md).
 
 ## Results
