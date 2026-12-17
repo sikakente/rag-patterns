@@ -8,3 +8,6 @@ build/
 .cache/
 .env
 results/fake/
+infra/terraform/.terraform/
+*.tfstate*
+.terraform.lock.hcl
